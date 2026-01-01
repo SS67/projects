@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Web Builder - Generate Full-Stack Apps</title>
+  <link rel="stylesheet" href="./src/styles/builder.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🤖 AI Web Builder</h1>
+      <p class="subtitle">Generate full-stack applications from natural language prompts</p>
+    </header>
+
+    <main class="main-content">
+      <div class="prompt-section">
+        <div class="prompt-input-container">
+          <textarea
+            id="promptInput"
+            class="prompt-input"
+            placeholder="Describe the app you want to build... (e.g., 'Create a task manager with React and Express backend')"
+            rows="6"
+          ></textarea>
+          <div class="button-group">
+            <button id="generateBtn" class="btn btn-primary">
+              <span class="btn-icon">✨</span>
+              Generate App
+            </button>
+            <button id="clearBtn" class="btn btn-secondary">
+              <span class="btn-icon">🗑️</span>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="examples">
+          <h3>Example Prompts:</h3>
+          <div class="example-chips">
+            <button class="chip" data-prompt="Create a todo list app with React and localStorage">📝 Todo List</button>
+            <button class="chip" data-prompt="Build a weather dashboard with API integration">🌤️ Weather Dashboard</button>
+            <button class="chip" data-prompt="Create a blog with Express backend and SQLite">📰 Blog Platform</button>
+            <button class="chip" data-prompt="Build a real-time chat app with WebSockets">💬 Chat App</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-section">
+        <div id="statusPanel" class="status-panel hidden">
+          <div class="status-header">
+            <span class="status-icon">⏳</span>
+            <span id="statusText">Initializing...</span>
+          </div>
+          <div id="progressSteps" class="progress-steps"></div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="editor-panel">
+          <div class="panel-header">
+            <h2>📁 Generated Files</h2>
+            <button id="downloadBtn" class="btn btn-small" disabled>
+              <span class="btn-icon">⬇️</span>
+              Download
+            </button>
+          </div>
+          <div id="fileTree" class="file-tree"></div>
+          <div id="codeEditor" class="code-editor">
+            <div class="empty-state">
+              <p>No files generated yet. Enter a prompt above to get started!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-panel">
+          <div class="panel-header">
+            <h2>👁️ Live Preview</h2>
+            <div class="preview-controls">
+              <button id="refreshBtn" class="btn btn-small" disabled>
+                <span class="btn-icon">🔄</span>
+                Refresh
+              </button>
+              <button id="openNewTabBtn" class="btn btn-small" disabled>
+                <span class="btn-icon">🔗</span>
+                Open in New Tab
+              </button>
+            </div>
+          </div>
+          <div id="previewContainer" class="preview-container">
+            <div class="empty-state">
+              <p>Preview will appear here once the app is generated</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logs-section">
+        <div class="panel-header">
+          <h2>📊 Console Logs</h2>
+          <button id="clearLogsBtn" class="btn btn-small">Clear</button>
+        </div>
+        <div id="logsContainer" class="logs-container"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by WebContainers & TypeScript | Built with AI</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
